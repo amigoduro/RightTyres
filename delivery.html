@@ -1,0 +1,12 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const data = JSON.parse(sessionStorage.getItem('RightTyresData'));
+    document.getElementById('userLocationText').innerText = `Your Location: ${data.localArea}, ${data.city}`;
+    
+    // Logic to show dealer when "Nearby Dealer" is selected
+    document.getElementById('deliverySelect').addEventListener('change', (e) => {
+        if(e.target.value === 'dealer') {
+            document.getElementById('dealerInfo').style.display = 'block';
+            document.getElementById('dealerAddress').innerText = `Authorized Hub at ${data.pincode}`;
+        }
+    });
+});
