@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logistics & Planning | Right Tyres</title>
+    <script>if (!sessionStorage.getItem('RightTyresUserAuth')) window.location.href = 'login.html';</script>
+    <style>
+        /* Core Typography - Matched exactly to Report.html */
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; padding: 0; background: #f0f4f8; color: #1e293b; }
+
+        /* The EXACT Massive Header from Report.html */
+        header { 
+            background: #0d6efd; 
+            padding: 25px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        header h2 { color: white; margin: 0; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; }
+        nav a { color: white; text-decoration: none; margin-left: 30px; font-weight: bold; font-size: 18px; transition: opacity 0.2s; }
+        nav a:hover { opacity: 0.8; }
+        nav a.logout { color: #ffcccc; }
+        nav a.logout:hover { color: #ff9999; }
+
+        /* Form Container - Scaled up for balance */
+        .container { 
+            max-width: 700px; 
+            margin: 40px auto; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            padding: 40px 50px; 
+        }
+
+        /* Inner Headings - Matched to Report colors and size */
+        .header-section { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #e2e8f0; text-align: center; }
+        .header-section h2 { margin: 0 0 10px 0; font-size: 28px; color: #0d6efd; font-weight: bold; }
+        .header-section .subtitle { margin: 0; color: #64748b; font-size: 16px; }
+
+        /* Form Fields - Re-sized to match the massive header */
+        .profiler-grid { display: flex; flex-direction: column; gap: 20px; }
+        
+        .form-group label { 
+            display: block; font-size: 14px; font-weight: bold; color: #333; 
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; 
+        }
+        .form-group input, .form-group select { 
+            width: 100%; padding: 15px; font-size: 16px; color: #1e293b;
+            border: 2px solid #e2e8f0; border-radius: 6px; background: #f8f9fa; 
+            transition: all 0.2s; 
+        }
+        .form-group input::placeholder { color: #94a3b8; }
+        .form-group input:focus, .form-group select:focus { 
+            outline: none; border-color: #0d6efd; background: white; 
+            box-shadow: 0 0 0 4px rgba(13,110,253,0.1); 
+        }
+
+        /* Section Dividers for Logistics Page */
+        .section-title { 
+            font-size: 18px; color: #0d6efd; border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 8px; margin-top: 20px; margin-bottom: 5px; 
+            font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* Button Layout */
+        .btn-group { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+        
+        .btn-primary { 
+            width: 100%; background: #0d6efd; color: white; border: none; padding: 18px; 
+            font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; 
+            transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-primary:hover { background: #0b5ed7; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,110,253,0.2); }
+        
+        /* The Skip Button Styling */
+        .btn-skip { 
+            width: 100%; background: #e2e8f0; color: #475569; border: none; padding: 18px; 
+            font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; 
+            transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-skip:hover { background: #cbd5e1; color: #1e293b; transform: translateY(-1px); }
+
+        /* Secondary Links */
+        .back-link { 
+            display: block; text-align: center; margin-top: 20px; color: #64748b; 
+            text-decoration: none; font-size: 14px; font-weight: bold; transition: color 0.2s; 
+        }
+        .back-link:hover { color: #0d6efd; }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>RIGHT TYRES</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profiler.html">Fleet Profiler</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#" class="logout" onclick="sessionStorage.clear(); window.location.href='login.html';">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="header-section">
+            <h2>Step 3: Logistics & Economics</h2>
+            <p class="subtitle">Provide procurement timelines and location, or skip to final review.</p>
+        </div>
+        
+        <form id="locationForm">
+            <div class="profiler-grid">
+                
+                <div class="section-title">Procurement Planning</div>
+
+                <div class="form-group">
+                    <label>When are you planning to purchase?</label>
+                    <select id="purchaseTimeline" required>
+                        <option value="">Select Timeline</option>
+                        <option value="Immediate (0-7 Days)">Immediate (0-7 Days)</option>
+                        <option value="Within 1 Month">Within 1 Month</option>
+                        <option value="1 to 3 Months">1 to 3 Months</option>
+                        <option value="Just Estimating Budget">Just Estimating Budget</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Average Yearly Tyre Replacements (in Pairs)</label>
+                    <input type="number" id="yearlyPairs" required placeholder="e.g. 12" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Annual Expenditure on Tyres (₹)</label>
+                    <input type="number" id="annualSpend" required placeholder="e.g. 450000" min="0">
+                </div>
+
+                <div class="section-title">Base Fulfillment Location</div>
+
+                <div class="form-group">
+                    <label>City / District</label>
+                    <input type="text" id="city" required placeholder="e.g. Bhopal">
+                </div>
+
+                <div class="form-group">
+                    <label>Local Area / Transport Nagar</label>
+                    <input type="text" id="localArea" required placeholder="e.g. Govindpura">
+                </div>
+
+                <div class="form-group">
+                    <label>Pin Code</label>
+                    <input type="number" id="pincode" required placeholder="e.g. 462023">
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Save Details & Review Report ➔</button>
+                    <button type="button" id="skipBtn" class="btn-skip">Skip this Step ➔</button>
+                </div>
+                
+                <a href="vehicle_info.html" class="back-link">⬅ Go Back to Vehicle Health</a>
+
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // FUNCTION 1: Standard Save & Continue
+        document.getElementById('locationForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            let existingData = JSON.parse(sessionStorage.getItem('RightTyresData'));
+            if(!existingData) {
+                alert("Session expired. Returning to Step 1.");
+                window.location.href = 'profiler.html';
+                return;
+            }
+
+            existingData.purchaseTimeline = document.getElementById('purchaseTimeline').value;
+            existingData.yearlyPairs = document.getElementById('yearlyPairs').value;
+            existingData.annualSpend = document.getElementById('annualSpend').value;
+            existingData.city = document.getElementById('city').value;
+            existingData.localArea = document.getElementById('localArea').value;
+            existingData.pincode = document.getElementById('pincode').value;
+            
+            sessionStorage.setItem('RightTyresData', JSON.stringify(existingData));
+            window.location.href = 'confirm.html';
+        });
+
+        // FUNCTION 2: Skip Button Logic
+        document.getElementById('skipBtn').addEventListener('click', function() {
+            let existingData = JSON.parse(sessionStorage.getItem('RightTyresData'));
+            if(!existingData) {
+                alert("Session expired. Returning to Step 1.");
+                window.location.href = 'profiler.html';
+                return;
+            }
+
+            // Fill empty slots so the database doesn't crash later
+            existingData.purchaseTimeline = "Skipped";
+            existingData.yearlyPairs = "Skipped";
+            existingData.annualSpend = "Skipped";
+            existingData.city = "Skipped";
+            existingData.localArea = "Skipped";
+            existingData.pincode = "Skipped";
+
+            sessionStorage.setItem('RightTyresData', JSON.stringify(existingData));
+            window.location.href = 'confirm.html'; // Move to result page and it will show the user detail and give the option of print too 
+        });
+    </script>
+</body>
+</html>
