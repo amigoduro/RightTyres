@@ -1,0 +1,14 @@
+<div class="invoice-box">
+    <h1>Order Summary</h1>
+    <div id="displayFinalData"></div>
+    <button onclick="window.print()" class="btn-print">Print Order Report</button>
+</div>
+
+<script>
+    const data = JSON.parse(sessionStorage.getItem('RightTyresData'));
+    document.getElementById('displayFinalData').innerHTML = `
+        <p>Vehicle: ${data.vehicleType}</p>
+        <p>Location: ${data.city}</p>
+        <p>Total Units: ${data.tyreQuantity}</p>
+    `;
+</script>
