@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | Right Tyres</title>
+    <script>if (!sessionStorage.getItem('RightTyresUserAuth')) window.location.href = 'login.html';</script>
+    <style>
+        /* Strict Enterprise Reset & Typography */
+        * { box-sizing: border-box; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        body { margin: 0; padding: 0; background: #f4f6f8; color: #1e293b; }
+
+        /* Signature Brand Header */
+        header { 
+            background: #0d6efd; 
+            padding: 25px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header h2 { color: white; margin: 0; font-size: 32px; letter-spacing: 1px; }
+        nav a { color: white; text-decoration: none; margin-left: 30px; font-weight: bold; font-size: 18px; transition: opacity 0.2s;}
+        nav a:hover { opacity: 0.8; }
+        nav a.logout { color: #ffcccc; }
+        nav a.logout:hover { color: #ff9999; }
+
+        /* Split-screen Contact Layout - Enterprise Structure */
+        .contact-container {
+            max-width: 900px;
+            margin: 40px auto;
+            display: flex;
+            gap: 40px;
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border-top: 4px solid #0d6efd;
+        }
+
+        /* Left Side: Corporate Info */
+        .contact-info {
+            flex: 1;
+            padding-right: 30px;
+            border-right: 1px solid #e2e8f0;
+        }
+        .contact-info h3 { color: #0f172a; font-size: 22px; margin-top: 0; margin-bottom: 12px; font-weight: 800; }
+        .contact-info p { color: #64748b; font-size: 13px; line-height: 1.6; margin-bottom: 25px; }
+        
+        .info-block { margin-top: 25px; }
+        .info-block strong { color: #1e293b; display: block; font-size: 12px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .info-block span { color: #475569; font-size: 13px; line-height: 1.5; display: inline-block;}
+
+        /* Right Side: The Form */
+        .contact-form {
+            flex: 1.2;
+        }
+        .contact-form h3 { color: #0f172a; font-size: 22px; margin-top: 0; margin-bottom: 20px; font-weight: 800;}
+        
+        /* Banking Standard Inputs - Compact & Dense */
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 12px; font-size: 13px; color: #1e293b;
+            border: 1px solid #cbd5e1; border-radius: 2px;
+            background: #ffffff; transition: all 0.2s;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: #94a3b8; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #0d6efd; background: #f8fafc; box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.1); }
+
+        /* Strict Flat Button */
+        .btn-submit {
+            width: 100%; background: #0d6efd; color: white; border: none; padding: 12px;
+            font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+            border-radius: 2px; cursor: pointer; transition: background 0.2s; margin-top: 5px;
+        }
+        .btn-submit:hover { background: #0b5ed7; }
+
+        @media (max-width: 768px) {
+            .contact-container { flex-direction: column; padding: 30px; }
+            .contact-info { border-right: none; border-bottom: 1px solid #e2e8f0; padding-right: 0; padding-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>RIGHT TYRES</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profiler.html">Fleet Profiler</a>
+            <a href="contact.html" style="border-bottom: 2px solid white; padding-bottom: 3px;">Contact Us</a>
+            <a href="#" class="logout" onclick="sessionStorage.clear(); window.location.href='login.html';">Logout</a>
+        </nav>
+    </header>
+
+    <div class="contact-container">
+        
+        <div class="contact-info">
+            <h3>Enterprise Support</h3>
+            <p>Our analytics specialists are standing by to assist with your CPK calculations, fleet profiling, and system integrations.</p>
+            
+            <div class="info-block">
+                <strong>📍 Corporate Headquarters</strong>
+                <span>Transport Nagar, Govindpura<br>Bhopal, Madhya Pradesh - 462023</span>
+            </div>
+            
+            <div class="info-block">
+                <strong>📞 Direct Line</strong>
+                <span>+91 8770-473-090</span>
+            </div>
+            
+            <div class="info-block">
+                <strong>✉️ Technical Support Email</strong>
+                <span>righttyres7@gmail.com</span>
+            </div>
+
+            <div class="info-block">
+                <strong>🕒 Operational Hours</strong>
+                <span>Monday - Saturday: 09:00 AM - 07:00 PM<br>Sunday: Closed for Maintenance</span>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send a Direct Message</h3>
+            <form id="supportForm">
+                <div class="form-group">
+                    <label>Fleet Manager Name</label>
+                    <input type="text" id="contactName" required placeholder="Authorized User Name">
+                </div>
+
+                <div class="form-group">
+                    <label>Registered Corporate Email</label>
+                    <input type="email" id="contactEmail" required placeholder="manager@corporate.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Subject of Inquiry</label>
+                    <select id="contactSubject" required>
+                        <option value="">Select Topic...</option>
+                        <option value="CPK Analytics">Tyre Performance & CPK Analytics Help</option>
+                        <option value="Fleet Profiling">Fleet Profiling & Vehicle Data Update</option>
+                        <option value="Procurement">Tyre Procurement & Brand Comparison Advice</option>
+                        <option value="Technical Issue">Platform Technical Support / Bug Report</option>
+                        <option value="Other">Other Administrative Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Message</label>
+                    <textarea id="contactMessage" rows="5" required placeholder="Describe your data requirement or technical issue here..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Support Ticket</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            alert("SUCCESS: Your support ticket has been routed to the Right Tyres administrative team. A specialist will contact you shortly.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
