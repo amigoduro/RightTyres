@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Health | Right Tyres</title>
+    <script>if (!sessionStorage.getItem('RightTyresUserAuth')) window.location.href = 'login.html';</script>
+    <style>
+        /* Core Typography - Matched exactly to Report.html */
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; padding: 0; background: #f0f4f8; color: #1e293b; }
+
+        /* The EXACT Massive Header from Report.html */
+        header { 
+            background: #0d6efd; 
+            padding: 25px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        header h2 { color: white; margin: 0; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; }
+        nav a { color: white; text-decoration: none; margin-left: 30px; font-weight: bold; font-size: 18px; transition: opacity 0.2s; }
+        nav a:hover { opacity: 0.8; }
+        nav a.logout { color: #ffcccc; }
+        nav a.logout:hover { color: #ff9999; }
+
+        /* Form Container - Scaled up for balance */
+        .container { 
+            max-width: 700px; 
+            margin: 40px auto; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            padding: 40px 50px; 
+        }
+
+        /* Inner Headings - Matched to Report colors and size */
+        .header-section { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #e2e8f0; text-align: center; }
+        .header-section h2 { margin: 0 0 10px 0; font-size: 28px; color: #0d6efd; font-weight: bold; }
+        .header-section .subtitle { margin: 0; color: #64748b; font-size: 16px; }
+
+        /* Form Fields - Re-sized to match the massive header */
+        .profiler-grid { display: flex; flex-direction: column; gap: 20px; }
+        
+        .form-group label { 
+            display: block; font-size: 14px; font-weight: bold; color: #333; 
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; 
+        }
+        .form-group input, .form-group select { 
+            width: 100%; padding: 15px; font-size: 16px; color: #1e293b;
+            border: 2px solid #e2e8f0; border-radius: 6px; background: #f8f9fa; 
+            transition: all 0.2s; 
+        }
+        .form-group input::placeholder { color: #94a3b8; }
+        .form-group input:focus, .form-group select:focus { 
+            outline: none; border-color: #0d6efd; background: white; 
+            box-shadow: 0 0 0 4px rgba(13,110,253,0.1); 
+        }
+
+        /* Massive Action Button */
+        .btn { 
+            width: 100%; background: #0d6efd; color: white; border: none; padding: 18px; 
+            font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; 
+            transition: background 0.2s; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { background: #0b5ed7; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,110,253,0.2); }
+        
+        /* Secondary Links */
+        .back-link { 
+            display: block; text-align: center; margin-top: 20px; color: #64748b; 
+            text-decoration: none; font-size: 14px; font-weight: bold; transition: color 0.2s; 
+        }
+        .back-link:hover { color: #0d6efd; }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>RIGHT TYRES</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profiler.html">Fleet Profiler</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#" class="logout" onclick="sessionStorage.clear(); window.location.href='login.html';">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="header-section">
+            <h2>Step 2: Vehicle Health & Analytics</h2>
+            <p class="subtitle">Enter detailed physical metrics for accurate CPK calculation.</p>
+        </div>
+        
+        <form id="vehicleInfoForm">
+            <div class="profiler-grid">
+                
+                <div class="form-group">
+                    <label>Vehicle Age (in Years)</label>
+                    <input type="number" id="vehicleAge" required placeholder="e.g. 5" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>External Body Weight (Unladen - Tons)</label>
+                    <input type="number" id="bodyWeight" required placeholder="e.g. 10.5" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label>Total Payload Capacity (Tons)</label>
+                    <input type="number" id="loadCapacity" required placeholder="e.g. 25" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Insurance Claimed (Last 12 Months)</label>
+                    <select id="insuranceClaimed" required>
+                        <option value="">Select Status</option>
+                        <option value="No">No - Zero Claims (Safe Operator)</option>
+                        <option value="Yes">Yes - Claim Filed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Service Status</label>
+                    <select id="serviceStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="Up To Date">Up To Date (Recently Serviced)</option>
+                        <option value="Due Soon">Due Soon</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Vehicle Operator</label>
+                    <select id="vehicleUse" required>
+                        <option value="">Select Operator</option>
+                        <option value="Owner Driven">Owner Driven (Usually safer)</option>
+                        <option value="Hired Driver">Hired Driver (High rotation)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Wheel Alignment</label>
+                    <select id="lastAlignment" required>
+                        <option value="">Select Timeline</option>
+                        <option value="Under 3000 KM">Healthy - Under 3000 KM ago</option>
+                        <option value="Over 3000 KM">Warning - Over 3000 KM ago</option>
+                        <option value="Unknown">Unknown / Never</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Average Tyre PSI Maintained</label>
+                    <input type="number" id="tyrePsi" required placeholder="e.g. 110">
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn">Next Step: Location ➔</button>
+                </div>
+                
+                <a href="profiler.html" class="back-link">⬅ Go Back to Tech Specs</a>
+
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('vehicleInfoForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            // 1. Pull the technical data from Step 1
+            let existingData = JSON.parse(sessionStorage.getItem('RightTyresData'));
+            
+            if(!existingData) {
+                alert("Error: Missing Technical Specs. Please start from Step 1.");
+                window.location.href = 'profiler.html';
+                return;
+            }
+
+            // 2. Add the new Vehicle Health data to our package
+            existingData.vehicleAge = document.getElementById('vehicleAge').value;
+            existingData.bodyWeight = document.getElementById('bodyWeight').value;
+            existingData.loadCapacity = document.getElementById('loadCapacity').value;
+            existingData.insuranceClaimed = document.getElementById('insuranceClaimed').value;
+            existingData.serviceStatus = document.getElementById('serviceStatus').value;
+            existingData.vehicleUse = document.getElementById('vehicleUse').value;
+            existingData.lastAlignment = document.getElementById('lastAlignment').value;
+            existingData.tyrePsi = document.getElementById('tyrePsi').value;
+            
+            // 3. Save the combined package
+            sessionStorage.setItem('RightTyresData', JSON.stringify(existingData));
+            
+            // 4. Move to the Location Page (Step 3)
+            window.location.href = 'location.html';
+        });
+    </script>
+</body>
+</html>
