@@ -1,0 +1,29 @@
+/* --- Add these to the bottom of style.css --- */
+
+/* Utility class to hide the form steps */
+.hidden {
+    display: none !important;
+}
+
+/* Make the 4-digit code box look like a security input */
+.glass-card .otp-input {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 12px;
+    font-weight: bold;
+}
+
+/* A subtle back button for step 2 */
+.glass-card .back-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+.glass-card .back-btn:hover {
+    color: #fff;
+}
